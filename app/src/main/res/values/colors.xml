@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="primaryColor">#673AB7</color>
+    <color name="primaryVariant">#512DA8</color>
+    <color name="secondaryColor">#03DAC6</color>
+    <color name="backgroundColor">#F5F5F5</color>
+    <color name="surfaceColor">#FFFFFF</color>
+    <color name="errorColor">#B00020</color>
+    <color name="incomeGreen">#1B8A3A</color>
+    <color name="expenseRed">#D32F2F</color>
+</resources>
