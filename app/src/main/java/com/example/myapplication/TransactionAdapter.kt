@@ -6,13 +6,13 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.myapplication.data.TransactionEntity
+import com.example.myapplication.data.FeedItem
 import com.example.myapplication.databinding.ItemTransactionBinding
 import java.text.NumberFormat
 import java.util.Locale
 
 class TransactionAdapter :
-    ListAdapter<TransactionEntity, TransactionAdapter.TransactionViewHolder>(DiffCallback()) {
+    ListAdapter<FeedItem, TransactionAdapter.TransactionViewHolder>(DiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TransactionViewHolder {
         val binding = ItemTransactionBinding.inflate(
@@ -30,22 +30,21 @@ class TransactionAdapter :
     class TransactionViewHolder(private val binding: ItemTransactionBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: TransactionEntity) {
-            val isIncome = item.type == "INCOME"
-            val typeText = if (isIncome) {
-                itemView.context.getString(R.string.income_label)
+        fun bind(item: FeedItem) {
+            val typeText = if (item.entryType == "PURCHASE") {
+                itemView.context.getString(R.string.purchase_label)
             } else {
-                itemView.context.getString(R.string.expense_label)
+                itemView.context.getString(R.string.sale_label)
             }
 
-            val typeColor = if (isIncome) {
+            val typeColor = if (item.isPositive) {
                 ContextCompat.getColor(itemView.context, R.color.incomeGreen)
             } else {
                 ContextCompat.getColor(itemView.context, R.color.expenseRed)
             }
 
-            binding.tvTransactionDate.text = item.transactionDate
-            binding.tvTransactionDescription.text = item.description
+            binding.tvTransactionDate.text = "${item.dateLabel} • ${item.code}"
+            binding.tvTransactionDescription.text = "${item.title}\n${item.subtitle}"
             binding.tvTransactionType.text = typeText
             binding.tvTransactionType.setTextColor(typeColor)
             binding.tvTransactionAmount.text = formatCurrency(item.amount)
@@ -60,14 +59,14 @@ class TransactionAdapter :
         }
     }
 
-    class DiffCallback : DiffUtil.ItemCallback<TransactionEntity>() {
-        override fun areItemsTheSame(oldItem: TransactionEntity, newItem: TransactionEntity): Boolean {
-            return oldItem.id == newItem.id
+    class DiffCallback : DiffUtil.ItemCallback<FeedItem>() {
+        override fun areItemsTheSame(oldItem: FeedItem, newItem: FeedItem): Boolean {
+            return oldItem.entryType == newItem.entryType && oldItem.code == newItem.code
         }
 
         override fun areContentsTheSame(
-            oldItem: TransactionEntity,
-            newItem: TransactionEntity
+            oldItem: FeedItem,
+            newItem: FeedItem
         ): Boolean {
             return oldItem == newItem
         }

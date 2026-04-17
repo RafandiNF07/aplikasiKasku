@@ -53,6 +53,8 @@ dependencies {
     ksp(libs.room.compiler)
     implementation(libs.navigation.fragment)
     implementation(libs.navigation.ui)
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
